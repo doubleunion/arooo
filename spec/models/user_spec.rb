@@ -112,6 +112,14 @@ describe User do
         expect(door_code.is_assigned?).to be false
       end
     end
+
+    context "with a key member who had agreed to key membership" do
+      let(:member) { create(:key_member, key_member_agreement: true) }
+
+      it "removes key member agreement status" do
+        expect { subject }.to change { member.key_member_agreement }.from(true).to(false)
+      end
+    end
   end
 
   describe "#make_key_member" do
@@ -172,6 +180,14 @@ describe User do
         door_code.reload
         expect(door_code.user_id).not_to eq(nil)
         expect(door_code.is_assigned?).to be true
+      end
+    end
+
+    context "with a member who had requested key membership" do
+      let(:member) { create(:member, key_member_agreement: true) }
+
+      it "removes key member agreement status" do
+        expect { subject }.to change { member.key_member_agreement }.from(true).to(false)
       end
     end
   end

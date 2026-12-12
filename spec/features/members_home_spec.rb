@@ -31,4 +31,14 @@ describe "Members home" do
       expect(page).to_not have_content "Your door code is"
     end
   end
+
+  context "when logged in as a member whose key membership request is pending" do
+    let(:member) { create :member, key_member_agreement: true }
+
+    it "shows that approval is pending instead of the become a key member link" do
+      visit members_root_path
+      expect(page).to have_content "Your key membership request is pending approval by a membership coordinator."
+      expect(page).to_not have_link "Become a key member"
+    end
+  end
 end
