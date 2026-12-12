@@ -76,7 +76,8 @@
               = f.hidden_field(:id)
               = f.hidden_field(:updated_state, value: :member)
               = f.submit "Revoke Key membership", class: "btn reject-btn", data: { confirm: "Are you sure?" }
-          - else
+          - elsif user.key_member_agreement.present?
+            %p Key member approval pending
             = form_for user, url: admin_change_membership_state_path(user) do |f|
               = f.hidden_field(:id)
               = f.hidden_field(:updated_state, value: :key_member)

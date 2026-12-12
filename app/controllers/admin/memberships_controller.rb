@@ -37,7 +37,12 @@ class Admin::MembershipsController < ApplicationController
     end
     action_method = user.method("make_#{allowed_updated_state}")
 
-    flash[:message] = if action_method.call
+    transitioned = action_method.call
+    if transitioned && allowed_updated_state.to_s == "key_member"
+      MemberStatusMailer.new_key_member(user).deliver_now
+    end
+
+    flash[:message] = if transitioned
       "#{user.name} is now a #{user.state.humanize.downcase}."
     else
       "Whoops! #{user.errors.full_messages.to_sentence}"

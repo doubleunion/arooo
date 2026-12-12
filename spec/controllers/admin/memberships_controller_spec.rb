@@ -83,12 +83,16 @@ describe Admin::MembershipsController do
         let(:params) { {id: member.id, user: {updated_state: updated_state}} }
 
         context "making a member a key member" do
-          let(:member) { create :member }
+          let(:member) { create :member, key_member_agreement: true }
 
           let(:updated_state) { "key_member" }
 
           it "updates their status to key member" do
             expect { subject }.to change { member.reload.state }.from("member").to("key_member")
+          end
+
+          it "emails the membership coordinators and the new key member" do
+            expect { subject }.to change { ActionMailer::Base.deliveries.count }.by(1)
           end
         end
 

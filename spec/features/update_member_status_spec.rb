@@ -8,14 +8,16 @@ describe "becoming a key member" do
   context "when logged in as a member" do
     let(:member) { create :member }
 
-    it "allows a member to become a key member" do
+    it "allows a member to request key membership for admin approval" do
       visit edit_members_user_key_members_path(member)
       check "agreements[kick_out]"
       check "agreements[lock_up]"
       check "agreements[take_action]"
       check "agreements[attended_events]"
       click_button "Submit"
-      expect(page).to have_content "Yay, you're now a key member!"
+      expect(page).to have_content "Thank you for requesting key membership! A membership coordinator will review your request and be in touch soon."
+      expect(member.reload.state).to eq "member"
+      expect(member.key_member_agreement).to eq true
     end
   end
 end
@@ -87,13 +89,25 @@ describe "updating membership status" do
     context "with a member" do
       let!(:member) { create :member }
 
-      it "allows a member to become a key member" do
-        visit admin_memberships_path
-        click_button "Make Key member"
+      context "who has requested key membership" do
+        before { member.update!(key_member_agreement: true) }
 
-        expect(page).to have_content "#{member.name} is now a key member."
-        within(".user-#{member.id}") do
-          expect(page).to have_content "key member"
+        it "allows an admin to approve a member as a key member" do
+          visit admin_memberships_path
+          expect(page).to have_content "Key member approval pending"
+          click_button "Make Key member"
+
+          expect(page).to have_content "#{member.name} is now a key member."
+          within(".user-#{member.id}") do
+            expect(page).to have_content "key member"
+          end
+        end
+      end
+
+      context "who has not requested key membership" do
+        it "does not show the make key member button" do
+          visit admin_memberships_path
+          expect(page).not_to have_button "Make Key member"
         end
       end
 
@@ -112,6 +126,8 @@ describe "updating membership status" do
       end
 
       context "who has not agreed to the voting member agreement" do
+        before { member.update!(key_member_agreement: true) }
+
         it "does not show the make voting member button" do
           visit admin_memberships_path
           click_button "Make Key member"
