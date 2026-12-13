@@ -8,27 +8,13 @@ class AdminController < ApplicationController
   end
 
   def approve
-    application = Application.find(application_params[:id])
-    application.approve
-    if application.save
-      flash[:message] = "Successfully approved #{application.user.name}!"
-      redirect_to admin_applications_path
-    else
-      flash[:error] = "Whoops! #{application.errors.full_messages.to_sentence}"
-      render :applications
-    end
+    @application = Application.find(application_params[:id])
+    transition_application(:approve, "Successfully approved #{@application.user.name}!")
   end
 
   def reject
-    application = Application.find(application_params[:id])
-    application.reject
-    if application.save
-      flash[:message] = "Successfully rejected #{application.user.name}."
-      redirect_to admin_applications_path
-    else
-      flash[:error] = "Whoops! #{application.errors.full_messages.to_sentence}"
-      render :applications
-    end
+    @application = Application.find(application_params[:id])
+    transition_application(:reject, "Successfully rejected #{@application.user.name}.")
   end
 
   def new_members
@@ -73,6 +59,42 @@ class AdminController < ApplicationController
   end
 
   private
+
+  # Transitions an application (approve/reject) in response to a request.
+  # HTML keeps the previous full-page behaviour (redirect on success,
+  # re-render the index on failure); JS/JSON requests update the row in
+  # place so the admin applications page does not need a refresh to
+  # process the next application.
+  def transition_application(event, success_message)
+    transitioned = @application.public_send(event)
+    @success = transitioned && @application.save
+
+    if @success
+      @message = success_message
+      flash[:message] = success_message
+      respond_to do |format|
+        format.html { redirect_to admin_applications_path }
+        format.js { render :application_transition }
+        format.json { render json: {id: @application.id, state: @application.state, message: @message}, status: :ok }
+      end
+    else
+      if @application.errors.empty?
+        @application.errors.add(:base, "the application could not be #{event}d")
+      end
+      @message = "Whoops! #{@application.errors.full_messages.to_sentence}"
+      flash[:error] = @message
+      respond_to do |format|
+        format.html {
+          @to_approve = Application.to_approve
+          @to_reject = Application.to_reject
+          @unknown = Application.not_enough_info
+          render :applications
+        }
+        format.js { render :application_transition }
+        format.json { render json: {id: @application.id, state: @application.state, errors: @application.errors.full_messages}, status: :unprocessable_entity }
+      end
+    end
+  end
 
   def application_params
     params.require(:application).permit(:id)

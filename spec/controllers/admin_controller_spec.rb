@@ -29,6 +29,49 @@ describe AdminController do
             patch :approve, params: application_params
           }.to change { an_application.reload.state }.from("submitted").to("approved")
         end
+
+        it "approves via JS without redirecting and renders the row-removal template" do
+          login_as(:voting_member, is_admin: true)
+          expect {
+            patch :approve, params: application_params, format: :js
+          }.to change { an_application.reload.state }.from("submitted").to("approved")
+          expect(response).to be_successful
+          expect(response).to render_template("admin/application_transition")
+          expect(assigns(:success)).to eq(true)
+          expect(assigns(:message)).to include("Successfully approved #{an_application.user.name}!")
+        end
+
+        it "approves via JSON without redirecting" do
+          login_as(:voting_member, is_admin: true)
+          expect {
+            patch :approve, params: application_params, format: :json
+          }.to change { an_application.reload.state }.from("submitted").to("approved")
+          expect(response).to be_successful
+          body = JSON.parse(response.body)
+          expect(body["id"]).to eq(an_application.id)
+          expect(body["state"]).to eq("approved")
+          expect(body["message"]).to include("Successfully approved")
+        end
+      end
+
+      describe "with an application that cannot be approved" do
+        let(:unsubmitted_application) { create(:unsubmitted_application) }
+        let(:application_params) { {application: {id: unsubmitted_application.id}} }
+
+        it "returns errors as JSON and leaves the application unchanged" do
+          login_as(:voting_member, is_admin: true)
+          patch :approve, params: application_params, format: :json
+          expect(response).to have_http_status(:unprocessable_entity)
+          expect(JSON.parse(response.body)["errors"]).to be_present
+          expect(unsubmitted_application.reload.state).to eq("started")
+        end
+
+        it "re-renders the applications index for HTML requests" do
+          login_as(:voting_member, is_admin: true)
+          patch :approve, params: application_params
+          expect(response).to render_template :applications
+          expect(assigns(:to_approve)).not_to be_nil
+        end
       end
     end
 
@@ -40,6 +83,29 @@ describe AdminController do
         expect {
           patch :reject, params: application_params
         }.to change { an_application.reload.state }.from("submitted").to("rejected")
+      end
+
+      it "rejects via JS without redirecting and renders the row-removal template" do
+        login_as(:voting_member, is_admin: true)
+        expect {
+          patch :reject, params: application_params, format: :js
+        }.to change { an_application.reload.state }.from("submitted").to("rejected")
+        expect(response).to be_successful
+        expect(response).to render_template("admin/application_transition")
+        expect(assigns(:success)).to eq(true)
+        expect(assigns(:message)).to include("Successfully rejected #{an_application.user.name}.")
+      end
+
+      it "rejects via JSON without redirecting" do
+        login_as(:voting_member, is_admin: true)
+        expect {
+          patch :reject, params: application_params, format: :json
+        }.to change { an_application.reload.state }.from("submitted").to("rejected")
+        expect(response).to be_successful
+        body = JSON.parse(response.body)
+        expect(body["id"]).to eq(an_application.id)
+        expect(body["state"]).to eq("rejected")
+        expect(body["message"]).to include("Successfully rejected")
       end
     end
 
