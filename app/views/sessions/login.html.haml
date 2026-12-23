@@ -1,21 +1,27 @@
-- if current_user.try(:applicant?)
-  %h2 Welcome!
-  - if Configurable[:accepting_applications]
-    %p= link_to 'Edit your application', edit_application_path(current_user.application)
+.sign-in-card
+  - if current_user.try(:applicant?)
+    %h1 Welcome!
+    - if Configurable[:accepting_applications]
+      %p= link_to 'Edit your application', edit_application_path(current_user.application)
+    - else
+      %p Double Union isn't currently accepting applications. Join the general interest mailing list linked from
+      =link_to "doubleunion.org/membership", "https://doubleunion.org/membership"
+      to be notified when applications open.
+
   - else
-    %p Double Union isn't currently accepting applications. Join the general interest mailing list linked from
-    =link_to "doubleunion.org/membership", "https://doubleunion.org/membership"
-    to be notified when applications open.
+    = image_tag 'double_union_logo.png', alt: '', class: 'sign-in-logo'
+    - if Configurable[:accepting_applications]
+      %h1 Members and Applicants Sign In
+    - else
+      %h1 Members Sign In
 
-- else
-  - if Configurable[:accepting_applications]
-    %h2 Members and Applicants Sign In
-  - else
-    %h2 Members Sign In
+    .sign-in-buttons
+      = link_to github_login_path, class: 'btn btn-default btn-lg' do
+        %i.fa-brands.fa-github
+        Sign in with GitHub
+      = link_to google_login_path, class: 'btn btn-default btn-lg' do
+        %i.fa-brands.fa-google
+        Sign in with Google
 
-  %p.ib= link_to 'Sign in with GitHub', github_login_path, class: 'btn btn-primary btn-lg mr-20'
-  %p.ib= link_to 'Sign in with Google', google_login_path, class: 'btn btn-primary btn-lg'
-
-  - if Configurable[:accepting_applications]
-    %p To start an application, first authenticate with GitHub or Google. If you have any questions, email us at #{ mail_to JOIN_EMAIL }.
-
+    - if Configurable[:accepting_applications]
+      %p To start an application, first authenticate with GitHub or Google. If you have any questions, email us at #{ mail_to JOIN_EMAIL }.

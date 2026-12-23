@@ -1,9 +1,16 @@
 !!!
 %html
   %head
+    :javascript
+      document.documentElement.className += ' js';
     %meta{ content: 'width=device-width, initial-scale=1.0', name: 'viewport' }
     %title= html_title
     %meta{ content: html_description, name: 'description' }
+    %link{ rel: 'preconnect', href: 'https://fonts.googleapis.com' }
+    %link{ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' }
+    -# display=block: wait briefly for the font rather than swap it on screen
+    %link{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:wght@300..800&display=block' }
+    %link{ rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' }
     = stylesheet_link_tag 'application', media: 'all'
     = stylesheet_link_tag 'admin', media: 'all' if members_page?
     = csrf_meta_tags
@@ -11,7 +18,6 @@
   %body{ class: body_classes.join(' ') }
     .wrapper
       = render 'layouts/navigation'
-      = render 'layouts/member_nav' if current_user && current_user.general_member?
       #main{ role: 'main' }
         = render 'layouts/messages'
         .container= yield

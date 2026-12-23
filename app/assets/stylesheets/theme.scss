@@ -1,0 +1,358 @@
+// Look and feel carried over from the arooov2 designs, layered on top of
+// Bootstrap 3. This file is required last so that it wins.
+
+$du-pink: #be2361;
+$du-pink-light: #d23876;
+$du-ink: #1f2937;
+$du-muted: #6b7280;
+$du-border: #e5e7eb;
+$du-hover: #f3f4f6;
+$du-radius: 16px;
+$du-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .04);
+
+@mixin du-card {
+  background: #fff;
+  border-radius: $du-radius;
+  box-shadow: $du-shadow;
+}
+
+html {
+  min-height: 100%;
+  // Always reserve the scrollbar, so pages of different heights line up
+  overflow-y: scroll;
+}
+
+body {
+  min-height: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $du-ink;
+  background: linear-gradient(135deg, #faf9ff 0%, #f6f4ff 25%, #f0f3ff 50%, #edf5ff 75%, #f0f9ff 100%) fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Bree Serif", serif;
+  font-weight: 400;
+  color: #000;
+}
+
+h1 { font-size: 30px; }
+h2 { font-size: 24px; }
+h3 { font-size: 22px; }
+
+// Navigation: one floating white bar instead of two stacked ones
+
+.site-nav {
+  padding-top: 10px;
+  margin-bottom: 16px;
+
+  .navbar {
+    @include du-card;
+    border: 0;
+    min-height: 60px;
+    padding: 5px 10px;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: $du-ink;
+    font-size: 19px;
+    text-decoration: none;
+
+    img { width: 32px; height: 32px; }
+  }
+
+  .nav > li > a {
+    color: $du-muted;
+    border-radius: 8px;
+    font-size: 15px;
+
+    &:hover, &:focus {
+      color: #000;
+      background: $du-hover;
+    }
+  }
+
+  .nav > li.active > a,
+  .nav > li.active > a:hover,
+  .nav > li.active > a:focus {
+    color: #fff;
+    background: $du-pink;
+  }
+
+  .nav .open > a { background: $du-hover; }
+  .nav > li.active.open > a { background: $du-pink; }
+
+  .navbar-toggle {
+    float: left;
+    margin-left: 0;
+    border: 0;
+
+    .icon-bar { background: $du-ink; }
+  }
+}
+
+.account-menu {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+
+  // Sized here so the bar does not move when the avatar arrives
+  img { width: 40px; height: 40px; border-radius: 50%; }
+
+  .badge { background: $du-pink; }
+}
+
+.dropdown-menu {
+  border: 0;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+
+  > li > a { border-radius: 8px; }
+}
+
+@media (min-width: 768px) {
+  .site-nav {
+    .navbar {
+      display: flex;
+      align-items: center;
+    }
+    .navbar:before, .navbar:after { content: none; }
+    // Brand on the left, links in the middle, avatar on the right
+    .navbar-header { display: contents; }
+    .navbar-brand { order: 1; }
+    .navbar-collapse {
+      order: 2;
+      flex: 1;
+      display: flex !important;
+      justify-content: center;
+      padding: 0;
+    }
+    .account-menu { order: 3; margin: 0; }
+    .nav > li > a {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .navbar-brand span { display: none; }
+  }
+}
+
+@media (min-width: 992px) {
+  .site-nav .navbar-brand span { display: inline; }
+}
+
+// Components
+
+a { color: #337ab7; }
+a:hover, a:focus { color: #23527c; }
+
+.btn {
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: $du-pink;
+  border-color: $du-pink;
+
+  &:hover, &:focus, &:active, &:active:focus {
+    color: #fff;
+    background-color: #a01f57;
+    border-color: #a01f57;
+  }
+}
+
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea,
+select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px 10px;
+  max-width: 100%;
+}
+
+.form-control:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  border-color: $du-pink;
+  box-shadow: 0 0 0 2px rgba($du-pink, .15);
+  outline: 0;
+}
+
+#main .table {
+  @include du-card;
+  overflow: hidden;
+  font-size: 14px;
+
+  > thead > tr > th { border-bottom: 1px solid $du-border; }
+  > thead > tr > th, > tbody > tr > th, > tbody > tr > td { padding: 10px 14px; }
+  > tbody > tr > th, > tbody > tr > td { border-top: 1px solid $du-border; }
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) { background-color: #fafafa; }
+
+.alert, .modal-content {
+  border: 0;
+  border-radius: $du-radius;
+}
+
+footer ul { color: $du-muted; }
+
+// Members home
+
+.page-header-row,
+.card-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quick-links a {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 18px;
+  color: #000;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.bento-card {
+  @include du-card;
+  padding: 20px;
+  min-width: 0;
+
+  .card-heading,
+  h2.card-heading {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 12px;
+
+    i { margin-right: 6px; font-size: 14px; }
+  }
+
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  ul { padding-left: 18px; }
+
+  .card-heading-row {
+    margin-bottom: 12px;
+    .card-heading { margin: 0; }
+    .form-control { width: 220px; }
+  }
+
+  #main & .table {
+    box-shadow: none;
+    border-radius: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .bento-wide, .bento-full { grid-column: 1 / -1; }
+}
+
+.table-scroll {
+  max-height: 340px;
+  overflow: auto;
+}
+
+.secret {
+  font-size: 22px;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 5.5em;
+  margin-left: 6px;
+}
+
+.secret-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+
+  &:hover { background: $du-hover; }
+}
+
+// Masked by CSS from the first paint. Without JavaScript the code stays readable.
+.js {
+  .secret-toggle { display: inline-block; }
+
+  .secret:not(.is-revealed) {
+    font-size: 0;
+    &:before { content: "••••••"; font-size: 22px; }
+  }
+}
+
+// Sign in
+
+.sign-in-card {
+  @include du-card;
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  text-align: center;
+
+  h1 { margin-top: 10px; }
+}
+
+.sign-in-logo { width: 56px; height: 56px; }
+
+.sign-in-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+
+  .btn { margin: 0; }
+  i { margin-right: 8px; }
+}
+
+// Buttons that Rails renders without a Bootstrap style class
+#main input[type="submit"]:not([class]),
+#main .btn:not([class*="btn-"]):not([class*="-btn"]) {
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+
+  &:hover, &:focus { background: $du-hover; }
+}
+
+// Sortable tables: DataTables adds a search row above and a count below once it
+// starts. Until then keep that space and hide the table, so it appears once, in
+// place. The animation shows it anyway if the script never runs.
+.js #main table[class*="js-datatable"]:not(.dataTable) {
+  margin-top: 58px;
+  margin-bottom: 60px;
+  visibility: hidden;
+  animation: show-table 0s 3s forwards;
+}
+
+@keyframes show-table {
+  to { visibility: visible; }
+}
