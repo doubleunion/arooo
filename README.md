@@ -168,7 +168,92 @@ If you need more information about our AWS setup, board members have AWS Console
 
 Staging app: https://du-arooo-staging-896dffc852a3.herokuapp.com/
 
-The staging app (`du-arooo-staging`) runs on Heroku-22 and shares the production database.
+The staging app (`du-arooo-staging`) runs on Heroku-22 ([#823](https://github.com/doubleunion/arooo/issues/823) tracks the move to Heroku-26).
+
+> **Warning:** staging shares the production database and uses **live** Stripe keys. Anything you create, edit or delete there is real, and so are any charges and cancellations.
+
+The terminal commands below work as written in macOS and Linux shells (bash, zsh) and in Windows PowerShell. Where Command Prompt differs, it is noted. Blocks marked `ruby` go inside the Rails console.
+
+#### Deploying to staging
+
+You need Heroku access and the `staging` remote (see [Deploying and Heroku access](#deploying-and-heroku-access)). There is no need to clone the app from Heroku; use your normal copy of this repository. These commands don't touch production.
+
+1. Fetch both remotes, then list any commits that are on staging but not on `main`:
+
+   ```
+   git fetch origin
+   git fetch staging
+   git log --oneline origin/main..staging/main
+   ```
+
+   Press `q` to leave the list if it fills the screen.
+
+1. Deploy `main`, whichever branch you have checked out:
+
+   ```
+   git push staging origin/main:main
+   ```
+
+   To try a branch before merging it, use `git push staging your-branch:main`.
+
+1. If the push is rejected, staging has commits that yours doesn't. Make sure none of them need keeping, then overwrite it. Replace `<commit>` with the commit that `git rev-parse staging/main` prints; the push is refused if someone has deployed since you fetched.
+
+   ```
+   git push --force-with-lease=main:<commit> staging origin/main:main
+   ```
+
+The build currently warns that the Node.js version isn't pinned. The warning doesn't stop the deploy.
+
+#### Checking a deploy
+
+```
+heroku releases -a du-arooo-staging
+heroku logs --tail -a du-arooo-staging
+```
+
+Press Ctrl+C to stop following the logs. Then check by hand: the home page, GitHub and Google login, saving a change to your profile, the dues page and an email.
+
+To return to the previous release (this does not undo database changes):
+
+```
+heroku rollback -a du-arooo-staging
+```
+
+#### Testing email
+
+Open a console:
+
+```
+heroku run rails console -a du-arooo-staging
+```
+
+Send one message to yourself, using your own address:
+
+```ruby
+ActionMailer::Base.mail(from: "Double Union <#{MEMBERSHIP_EMAIL}>", to: "you@example.com", subject: "Staging email test", body: "Test from staging").deliver_now
+```
+
+Check your inbox and spam folder. This tests delivery through Amazon SES, not the app's email templates. Submitting a test application exercises those, but it can also email all members and creates a real record.
+
+#### Testing Stripe
+
+Because staging uses live keys, Stripe's test card numbers don't work there. Don't enter a card or cancel a subscription just to test.
+
+To check that the app can reach Stripe without changing anything, run this from your terminal (not inside a Rails console). It should print `3000`:
+
+```
+echo "puts Stripe::Plan.retrieve('30_monthly').amount" | heroku run --no-tty -a du-arooo-staging -- rails runner -
+```
+
+In Windows Command Prompt, leave out the double quotes, or nothing is printed:
+
+```
+echo puts Stripe::Plan.retrieve('30_monthly').amount | heroku run --no-tty -a du-arooo-staging -- rails runner -
+```
+
+Warnings about the `DoorCode` enum and `image_processing` may appear above the result. The command still worked if `3000` is printed.
+
+The dues page should also show your current plan if you have a subscription. After a production deploy, check in the Stripe dashboard (Developers, then Webhooks) that deliveries are succeeding.
 
 #### OAuth credentials
 
