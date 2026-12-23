@@ -2,8 +2,7 @@ source "https://rubygems.org"
 
 ruby File.read(".ruby-version").strip
 
-gem "rails", "~>6.1"
-gem "logger", "~> 1.5.0"
+gem "rails", "~> 8.1.0"
 gem "jquery-rails", ">= 4.3.5"
 gem "turbolinks"
 gem "jbuilder"
@@ -23,10 +22,10 @@ gem "stripe_event"
 gem "rack-canonical-host"
 gem "aws-sdk-rails", "~> 3"
 gem "rack-cors"
-gem "puma", "~> 5.6"
+gem "puma", ">= 7"
 gem "haml-rails", ">= 1.0.0"
 gem "sass-rails", ">= 5.0.7"
-gem "uglifier"
+gem "terser"
 gem "coffee-rails", ">= 4.2.2"
 gem "bootstrap-sass"
 gem "jquery-datatables-rails", ">= 3.4.0"
@@ -36,7 +35,7 @@ gem "jwt"
 gem "nokogiri", ">= 1.11.0.rc4"
 
 group :development do
-  gem "annotate" # Show db schema as comments in models
+  gem "annotaterb" # Show db schema as comments in models
   gem "better_errors" # Provides a better error page for Rails and other Rack apps
   gem "binding_of_caller" # Retrieve the binding of a method's caller
   gem "html2haml"
@@ -72,13 +71,7 @@ group :test do
   gem "rails-controller-testing", ">= 1.0.5"
 end
 
-# No longer default gems in Ruby 3.4; Rails 6.1 does not declare them
-gem "base64"
-gem "bigdecimal"
-gem "drb"
-gem "mutex_m"
-
-# json 3 removes options that Rails 6.1 and stripe-ruby-mock still pass
+# json 3 removes options that stripe-ruby-mock still passes
 gem "json", "< 3"
 
 gem "brakeman"

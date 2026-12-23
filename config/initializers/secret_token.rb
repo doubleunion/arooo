@@ -9,4 +9,7 @@
 
 # Make sure your secret_key_base is kept private
 # if you're sharing your code publicly.
-Doubleunion::Application.config.secret_key_base = ENV["SECRET_TOKEN"]
+# SECRET_KEY_BASE comes first so that existing sessions stay valid.
+# Development and test generate their own key when neither is set.
+secret = ENV["SECRET_KEY_BASE"] || ENV["SECRET_TOKEN"]
+Doubleunion::Application.config.secret_key_base = secret if secret
