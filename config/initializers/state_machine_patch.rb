@@ -40,9 +40,8 @@ module StateMachine
       def invalidate(object, attribute, message, values = [])
         if supports_validations?
           attribute = self.attribute(attribute)
-          options = values.inject({}) do |h, (key, value)|
+          options = values.each_with_object({}) do |(key, value), h|
             h[key] = value
-            h
           end
 
           default_options = default_error_message_options(object, attribute, message)
