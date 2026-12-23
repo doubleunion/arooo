@@ -1,6 +1,6 @@
 class DoorCode < ApplicationRecord
   # We don't need an "assigned to user" status: can use the user_id field to check if a code belongs to a user
-  enum status: {
+  enum :status, {
     # This code is not entered in the physical lock.
     not_in_lock: "not_in_lock",
     # This code is entered in the physical lock.

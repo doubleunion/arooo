@@ -12,7 +12,10 @@ Stripe.api_version = "2016-02-03"
 
 StripeEvent.signing_secret = Rails.configuration.stripe[:event_signing_secret]
 
-StripeEvent.configure do |events|
-  events.subscribe "charge.succeeded", StripeEventHelper::ChargeSucceeded.new
-  events.subscribe "charge.failed", StripeEventHelper::ChargeFailed.new
+# The handlers live in app/, which can only be loaded once the app has booted
+Rails.application.config.to_prepare do
+  StripeEvent.configure do |events|
+    events.subscribe "charge.succeeded", StripeEventHelper::ChargeSucceeded.new
+    events.subscribe "charge.failed", StripeEventHelper::ChargeFailed.new
+  end
 end

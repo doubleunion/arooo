@@ -1,7 +1,7 @@
-FROM ruby:3.1.7-slim
+FROM ruby:3.4.13-slim
 
 RUN apt-get update -qq && \
-    apt-get install -y build-essential curl cmake git libpq-dev nodejs tzdata
+    apt-get install -y build-essential curl cmake git libpq-dev libyaml-dev nodejs tzdata
 
 RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
