@@ -117,6 +117,10 @@ class User < ApplicationRecord
       user.update(voting_policy_agreement: false)
     end
 
+    after_transition on: all - [:make_key_member] do |user, _|
+      user.update(key_member_agreement: false)
+    end
+
     after_transition on: all - [:make_key_member, :make_voting_member] do |user, _|
       user.door_code.unassign if user.door_code.present?
     end
@@ -230,6 +234,7 @@ end
 #  state                        :string           not null
 #  username                     :string
 #  voting_policy_agreement      :boolean          default(FALSE)
+#  key_member_agreement         :boolean          default(FALSE)
 #  created_at                   :datetime
 #  updated_at                   :datetime
 #  stripe_customer_id           :string

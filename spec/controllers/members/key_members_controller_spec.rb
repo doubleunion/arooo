@@ -41,18 +41,22 @@ describe Members::KeyMembersController do
 
         let(:subject) { patch :update, params: params }
 
-        it "marks the member as a key member" do
-          expect { subject }.to change { member.state }.from("member").to("key_member")
+        it "records the member's key member agreement for admin approval" do
+          expect { subject }.to change { member.reload.key_member_agreement }.from(false).to(true)
         end
 
-        it "emails the chatelaine and membership coordinators" do
-          expect { subject }.to change { ActionMailer::Base.deliveries.count }.by(1)
+        it "does not mark the member as a key member until an admin approves" do
+          expect { subject }.not_to change { member.state }.from("member")
+        end
+
+        it "does not send any emails" do
+          expect { subject }.not_to change { ActionMailer::Base.deliveries.count }
         end
 
         it "renders the members index with a flash" do
           subject
           expect(response).to redirect_to members_root_path
-          expect(flash[:message]).to include "Yay, you're now a key member!"
+          expect(flash[:message]).to include "Thank you for requesting key membership! A membership coordinator will review your request and be in touch soon."
         end
       end
 
@@ -72,6 +76,10 @@ describe Members::KeyMembersController do
 
         it "does not change the member's status" do
           expect { subject }.not_to change { member.state }.from("member")
+        end
+
+        it "does not record the key member agreement" do
+          expect { subject }.not_to change { member.reload.key_member_agreement }.from(false)
         end
 
         it "rerenders the form with a flash" do
