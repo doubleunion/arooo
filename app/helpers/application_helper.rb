@@ -64,8 +64,13 @@ module ApplicationHelper
     code.html_safe
   end
 
+  # The text rendered here is typed by applicants and members, so the output must
+  # be safe to mark as HTML: escape_html shows raw tags as text, and
+  # safe_links_only refuses javascript:, data: and similar URLs.
   @@markdown = Redcarpet::Markdown.new(Redcarpet::Render::HTML.new(hard_wrap: true,
-    prettify: true),
+    prettify: true,
+    escape_html: true,
+    safe_links_only: true),
     no_intra_emphasis: true,
     tables: true,
     fenced_code_blocks: true,
