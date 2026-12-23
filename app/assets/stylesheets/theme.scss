@@ -3,7 +3,6 @@
 
 $du-pink: #be2361;
 $du-pink-light: #d23876;
-$du-pink-active: #ec4899;
 $du-ink: #1f2937;
 $du-muted: #6b7280;
 $du-border: #e5e7eb;
@@ -82,11 +81,11 @@ h3 { font-size: 22px; }
   .nav > li.active > a:hover,
   .nav > li.active > a:focus {
     color: #fff;
-    background: $du-pink-active;
+    background: $du-pink;
   }
 
   .nav .open > a { background: $du-hover; }
-  .nav > li.active.open > a { background: $du-pink-active; }
+  .nav > li.active.open > a { background: $du-pink; }
 
   .navbar-toggle {
     float: left;

@@ -1,9 +1,9 @@
 %ul.nav.navbar-nav#member-nav
-  %li{ class: ('active' if current_page?(members_root_path) || current_page?(members_users_path)) }
+  %li{ class: ('active' if controller_path == 'members/users' && action_name == 'index') }
     = link_to 'Home', members_root_path
   %li{ class: ('active' if controller_path == 'members/applications') }
     = link_to 'Applications', members_applications_path
-  %li{ class: ('active' if current_page?(edit_members_user_path(current_user))) }
+  %li{ class: ('active' if controller_path == 'members/users' && %w[edit update].include?(action_name)) }
     = link_to 'Edit Profile', edit_members_user_path(current_user)
   %li{ class: ('active' if controller_path == 'members/dues') }
     = link_to 'Manage Membership', members_user_dues_path(current_user)

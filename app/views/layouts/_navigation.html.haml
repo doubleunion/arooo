@@ -7,7 +7,7 @@
           %span.icon-bar
           %span.icon-bar
           %span.icon-bar
-        = link_to root_path, class: 'navbar-brand' do
+        = link_to root_path, class: 'navbar-brand', 'aria-label' => 'Double Union' do
           = image_tag 'double_union_logo.png', alt: ''
           %span Double Union
         - if logged_in?

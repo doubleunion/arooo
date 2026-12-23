@@ -18,6 +18,20 @@ describe "Members home" do
     end
   end
 
+  context "navigation" do
+    let(:member) { create :member }
+
+    it "highlights Home when the address has no query string" do
+      visit "/members"
+      expect(page).to have_css "#member-nav li.active", text: "Home"
+    end
+
+    it "gives the logo link a name for screen readers" do
+      visit "/members"
+      expect(page).to have_css "a.navbar-brand[aria-label='Double Union']"
+    end
+  end
+
   context "WiFi details" do
     let(:member) { create :member }
 
