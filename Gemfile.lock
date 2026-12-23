@@ -163,6 +163,7 @@ GEM
     debug_inspector (1.2.0)
     diff-lcs (1.6.2)
     docile (1.4.1)
+    drb (2.3.2)
     email_spec (2.3.1)
       htmlentities (~> 4.3)
       launchy (>= 2.1, < 4.0)
@@ -239,9 +240,9 @@ GEM
       childprocess (~> 5.0)
     lint_roller (1.1.0)
     logger (1.5.3)
-    loofah (2.25.2)
+    loofah (2.25.3)
       crass (~> 1.0.2)
-      nokogiri (>= 1.12.0)
+      nokogiri (>= 1.19.5)
     mail (2.9.1)
       logger
       mini_mime (>= 0.1.1)
@@ -258,6 +259,7 @@ GEM
     multi_xml (0.7.1)
       bigdecimal (~> 3.1)
     multipart-post (2.4.1)
+    mutex_m (0.3.0)
     net-imap (0.5.15)
       date
       net-protocol
@@ -268,8 +270,10 @@ GEM
     net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.18.10)
+    nokogiri (1.19.7)
       mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
+    nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     oauth2 (2.1.0)
       anonymous_loader (~> 0.1, >= 0.1.5)
@@ -353,8 +357,8 @@ GEM
       activesupport (>= 5.0.0)
       minitest
       nokogiri (>= 1.6)
-    rails-html-sanitizer (1.7.1)
-      loofah (~> 2.25, >= 2.25.2)
+    rails-html-sanitizer (1.7.2)
+      loofah (~> 2.25, >= 2.25.3)
       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
     rails_12factor (0.0.3)
       rails_serve_static_assets
@@ -512,12 +516,15 @@ GEM
 
 PLATFORMS
   ruby
+  x86_64-linux
 
 DEPENDENCIES
   annotate
   awesome_print
   aws-sdk-rails (~> 3)
+  base64
   better_errors
+  bigdecimal
   binding_of_caller
   bootstrap-sass
   brakeman
@@ -526,6 +533,7 @@ DEPENDENCIES
   coffee-rails (>= 4.2.2)
   configurable_engine (~> 2)
   database_cleaner
+  drb
   email_spec
   factory_bot_rails (>= 6.1.0)
   faker
@@ -540,6 +548,7 @@ DEPENDENCIES
   kaminari (>= 1.2.1)
   launchy
   logger (~> 1.5.0)
+  mutex_m
   nokogiri (>= 1.11.0.rc4)
   omniauth
   omniauth-github
@@ -573,7 +582,7 @@ DEPENDENCIES
   webdrivers
 
 RUBY VERSION
-   ruby 3.1.7p261
+   ruby 3.4.13p195
 
 BUNDLED WITH
    2.6.9

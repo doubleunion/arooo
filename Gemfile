@@ -72,6 +72,12 @@ group :test do
   gem "rails-controller-testing", ">= 1.0.5"
 end
 
+# No longer default gems in Ruby 3.4; Rails 6.1 does not declare them
+gem "base64"
+gem "bigdecimal"
+gem "drb"
+gem "mutex_m"
+
 # json 3 removes options that Rails 6.1 and stripe-ruby-mock still pass
 gem "json", "< 3"
 
