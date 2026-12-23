@@ -18,6 +18,28 @@ describe "Members home" do
     end
   end
 
+  context "WiFi details" do
+    let(:member) { create :member }
+
+    before do
+      allow(ENV).to receive(:[]).and_call_original
+    end
+
+    it "shows them when the network name is configured" do
+      allow(ENV).to receive(:[]).with("WIFI_NETWORK_NAME").and_return("test-network")
+      allow(ENV).to receive(:[]).with("WIFI_NETWORK_PASSWORD").and_return("test-password")
+      visit members_root_path
+      expect(page).to have_content "test-network"
+      expect(page).to have_content "test-password"
+    end
+
+    it "hides the card when it is not configured" do
+      allow(ENV).to receive(:[]).with("WIFI_NETWORK_NAME").and_return(nil)
+      visit members_root_path
+      expect(page).to_not have_content "WiFi Access"
+    end
+  end
+
   context "when logged in as a non-key-member" do
     let(:member) { create :member }
 

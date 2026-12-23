@@ -19,10 +19,8 @@
  *= require members
  *= require utilities
  *= require dataTables/bootstrap/3/jquery.dataTables.bootstrap
+ *= require theme
 */
-
-@import url(//fonts.googleapis.com/css?family=Open+Sans:300,600);
-@import url(//fonts.googleapis.com/css?family=Bree+Serif:400);
 
 .content {
   background-color: #eee;
@@ -64,50 +62,4 @@ footer ul {
 .icon-20 {
   width: 20px;
   height: 20px;
-}
-
-#member-nav {
-  background: #be2361;
-  border-radius: 0px;
-
-  li {
-    a {
-      &:focus, &:hover {
-        background: #be2361;
-      }
-    }
-  }
-
-  a {
-    color: white;
-    &:hover {
-      color: black;
-    }
-  }
-
-  .caret {
-    border-top-color: #FFFFFF;
-  }
-
-  .icon-bar {
-    background: white;
-  }
-
-  .dropdown {
-    li {
-      a {
-        color: black;
-      }
-    }
-  }
-
-  li.no-padding {
-    a {
-      padding-left: 0;
-    }
-  }
-
-  .navbar-collapse {
-    padding-left: 0;
-  }
 }

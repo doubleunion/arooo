@@ -1,29 +1,70 @@
-:javascript
-  window.userId = #{current_user.id};
-  window.accessControlUri = '#{ENV["ACCESS_CONTROL_URI"]}';
-  window.accessControlUnlockSeconds = #{ENV["ACCESS_CONTROL_UNLOCK_SECONDS"]};
-
 = content_for :js do
-  = javascript_include_tag :door
+  = javascript_include_tag :members_home
 
-- if current_user.member? || current_user.key_member?
-  .mt-20
-    - unless current_user.voting_policy_agreement
+.page-header-row
+  %h1 Welcome back
+  .quick-links
+    = link_to "https://www.instagram.com/doubleunionsf/", target: "_blank", title: "Instagram" do
+      %i.fa-brands.fa-instagram
+    = link_to "https://doubleunion.slack.com/", target: "_blank", title: "Slack" do
+      %i.fa-brands.fa-slack
+    = link_to "https://drive.google.com/folderview?id=0B6a_aDP-2fOVV2FQLW5FVTZ2Mjg", target: "_blank", title: "Google Drive" do
+      %i.fa-brands.fa-google-drive
+    = link_to "https://github.com/doubleunion", target: "_blank", title: "GitHub" do
+      %i.fa-brands.fa-github
+
+.bento
+  .bento-card
+    %h2.card-heading
+      %i.fa-solid.fa-key
+      Space Access
+    - if current_user.door_code.present?
+      %p
+        Your door code is
+        %span.secret.js-secret= current_user.door_code.code
+        %button.secret-toggle{ type: 'button', 'aria-label' => 'Show door code' }
+          %i.fa-regular.fa-eye.fa-fw
+    - elsif current_user.member?
+      = link_to "Become a key member", edit_members_user_key_members_path(current_user), class: "btn btn-default"
+    - else
+      %p You don't have a door code yet.
+
+  - if ENV["WIFI_NETWORK_NAME"].present?
+    .bento-card
+      %h2.card-heading
+        %i.fa-solid.fa-wifi
+        WiFi Access
+      %p
+        %strong SSID:
+        = ENV["WIFI_NETWORK_NAME"]
+        %br
+        %strong Password:
+        = ENV["WIFI_NETWORK_PASSWORD"]
+
+  .bento-card
+    %h2.card-heading
+      %i.fa-solid.fa-dollar-sign
+      Membership
+    %p= link_to "Manage your dues", members_user_dues_path(current_user)
+    - if (current_user.member? || current_user.key_member?) && !current_user.voting_policy_agreement
       = link_to "Become a voting member", edit_members_user_voting_members_path(current_user), class: "btn btn-default"
 
-%h2 Space Access
-- if current_user.door_code.present?
-  %p Your door code is #{current_user.door_code.code}
-- elsif current_user.member?
-  = link_to "Become a key member", edit_members_user_key_members_path(current_user), class: "btn btn-default"
+  .bento-card.bento-wide
+    = render 'bookmarks'
 
-= render 'bookmarks'
+  - if @all_admins.any?
+    .bento-card.bento-full
+      %h2.card-heading
+        %i.fa-solid.fa-user-shield
+        Admins
+      %p This internal DU app is administered by Membership Coordinators (#{ mail_to MEMBERSHIP_EMAIL }) and Board Members (#{ mail_to BOARD_EMAIL }). Members with admin access:
+      .table-scroll= render partial: 'list', locals: { users: @all_admins }
 
-- if @all_admins.any?
-  %h3 Admins
-  %p This internal DU app is administered by Membership Coordinators (#{ mail_to MEMBERSHIP_EMAIL }) and Board Members (#{ mail_to BOARD_EMAIL }). Members with admin access:
-  = render partial: 'list', locals: { users: @all_admins }
-
-- if @all_members.any?
-  %h3 Members
-  = render partial: 'list', locals: { users: @all_members }
+  - if @all_members.any?
+    .bento-card.bento-full
+      .card-heading-row
+        %h2.card-heading
+          %i.fa-solid.fa-users-rectangle
+          Members
+        %input.form-control.js-member-search{ type: 'search', placeholder: 'Search members...', 'aria-label' => 'Search members' }
+      .table-scroll.js-member-list= render partial: 'list', locals: { users: @all_members }

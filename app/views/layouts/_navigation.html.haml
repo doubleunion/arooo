@@ -1,46 +1,47 @@
-%nav.navbar.navbar-default{ role: 'navigation' }
+.site-nav
   .container
-    .navbar-header
-      %button.navbar-toggle{type: 'button', :'data-toggle' => 'collapse', :'data-target' => '.navbar-ex1-collapse'}
-        %span.sr-only Toggle navigation
-        %span.icon-bar
-        %span.icon-bar
-        %span.icon-bar
-      = link_to 'Double Union', root_path, class: 'navbar-brand'
-    .collapse.navbar-collapse.navbar-ex1-collapse
-      %ul.nav.navbar-nav
-        %li= external_link_to 'Blog', TUMBLR_URL
-        %li= external_link_to 'Twitter', TWITTER_URL
-        %li= external_link_to 'Instagram', INSTAGRAM_URL
-        %li= external_link_to 'Facebook', FACEBOOK_URL
-
-      - if logged_in?
-        %ul.nav.navbar-nav.pull-right
-          %li.vote-alert-badge
-            %a{ href: members_applications_path }
-              %span.badge= current_user.number_applications_needing_vote
-        %ul.nav.navbar-nav.pull-right
-          - unless current_user.general_member?
+    %nav.navbar{ role: 'navigation' }
+      .navbar-header
+        %button.navbar-toggle.collapsed{ type: 'button', data: { toggle: 'collapse', target: '#site-nav-links' } }
+          %span.sr-only Toggle navigation
+          %span.icon-bar
+          %span.icon-bar
+          %span.icon-bar
+        = link_to root_path, class: 'navbar-brand' do
+          = image_tag 'double_union_logo.png', alt: ''
+          %span Double Union
+        - if logged_in?
+          %ul.account-menu
+            - if current_user.number_applications_needing_vote
+              %li.vote-alert-badge
+                %a{ href: members_applications_path, title: 'Applications needing your vote' }
+                  %span.badge= current_user.number_applications_needing_vote
             %li.dropdown
-              / %span.badge 5
-              %a{ href: '#', class: 'dropdown-toggle', :'data-toggle' => 'dropdown' }
-                = user_gravatar(current_user)
-                = current_user.username
-                <b class="caret"></b>
-              %ul.dropdown-menu
+              %a.dropdown-toggle{ href: '#', title: current_user.username, data: { toggle: 'dropdown' } }
+                = user_gravatar(current_user, 40)
+                %span.sr-only= current_user.username
+              %ul.dropdown-menu.dropdown-menu-right
+                %li.dropdown-header= current_user.username
+                - if current_user.general_member?
+                  %li= link_to 'Profile', edit_members_user_path(current_user)
                 - if current_user.applicant?
                   %li= link_to 'Application', new_application_path
                 %li.divider
                 %li= link_to 'Sign out', logout_path
-          - if current_user.general_member?
-            %li
-              = link_to edit_members_user_path(current_user) do
-                = user_gravatar(current_user)
-                = current_user.username
-      - else
-        %ul.nav.navbar-nav.pull-right
-          %li{'data-toggle' => 'modal', 'data-target' => '#log_in'}
-            = link_to "Log In", "#"
+
+      .collapse.navbar-collapse#site-nav-links
+        - if logged_in? && current_user.general_member?
+          = render 'layouts/member_nav'
+        - else
+          %ul.nav.navbar-nav
+            %li= external_link_to 'Blog', TUMBLR_URL
+            %li= external_link_to 'Twitter', TWITTER_URL
+            %li= external_link_to 'Instagram', INSTAGRAM_URL
+            %li= external_link_to 'Facebook', FACEBOOK_URL
+          - unless logged_in?
+            %ul.nav.navbar-nav.navbar-right
+              %li{ data: { toggle: 'modal', target: '#log_in' } }
+                = link_to "Log In", "#"
 
 .modal#log_in
   .modal-dialog
