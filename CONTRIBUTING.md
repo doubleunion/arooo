@@ -31,7 +31,7 @@ Do the below OR if you prefer Docker, see the Docker Setup section
    * If you installed a Ruby version manager, when you cd into the project directory, let your version manager install the ruby version in `.ruby-version`
 3. Install the `bundler` package managers:
 ```
-gem install bundler -v 2.4.22
+gem install bundler -v 2.6.9
 ```
 4. Fork the repo (click the Fork button above), and clone your fork to your local machine. [Here's a GitHub tutorial](https://help.github.com/articles/fork-a-repo/)
 5. Install or start postgres.

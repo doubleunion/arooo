@@ -19,13 +19,13 @@ module StripeMock
     alias_method :original_start, :start
 
     def start
-      return false if instance_variable_get(:@state) == 'live'
+      return false if instance_variable_get(:@state) == "live"
       instance = Instance.new
       instance_variable_set(:@instance, instance)
       Stripe::StripeClient.send(:define_method, :execute_request) do |*args, **kwargs|
         instance.mock_request(*args, **kwargs)
       end
-      instance_variable_set(:@state, 'local')
+      instance_variable_set(:@state, "local")
     end
   end
 end

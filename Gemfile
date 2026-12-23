@@ -72,4 +72,7 @@ group :test do
   gem "rails-controller-testing", ">= 1.0.5"
 end
 
+# json 3 removes options that Rails 6.1 and stripe-ruby-mock still pass
+gem "json", "< 3"
+
 gem "brakeman"
